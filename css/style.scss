@@ -1,0 +1,584 @@
+$color-primario-rojo-brillante:rgb(242, 95, 58);
+$color-primario-azul-oscuro:rgb(35, 44, 81);
+$color-fondo-azul-oscuro:rgb(30, 30, 38);
+$color-gris-oscuro: rgb(143, 148, 167);
+$color-gris-claro: rgb(249, 249, 249);
+$color-naranja-claro: #ffefeb;
+$color-hover-botones: #fb8e73;
+
+/*ESTILOS GENERALES*/
+
+html {
+    overflow-x: clip;
+    /*Aca repito overflow y luego en body para forzar que no se muestre el overflow de las cabeceras que se abren a la derecha en la 2da seccion del main de las ventajas*/
+}
+
+body {
+    background-image: url("../img/bg-tablet-pattern.svg");
+    background-repeat: no-repeat;
+    background-position-y: -4vh;
+    background-position-x: 13vw;
+    background-size: 450px 450px;
+    font-family: 'Be Vietnam Pro';
+    font-size: 16px;
+    color: $color-primario-azul-oscuro;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+}
+
+@media(min-width: 820px) {
+    body {
+        background-size: 750px 750px;
+        background-position-y: -7vh;
+        background-position-x: 16vw;
+    }
+}
+
+@media(min-width: 1280px) {
+    body {
+        background-position-y: -24vh;
+        background-position-x: 58vw;
+    }
+}
+
+.boton-primario {
+    background-color: $color-primario-rojo-brillante;
+    border: none;
+    border-radius: 24px;
+    color: white;
+    font-weight: 500;
+    padding: 16px 35px 16px 35px;
+    height: fit-content;
+    /*Estos botones mantienen el tamaño entre dispositivos, entonces uso pixeles*/
+    filter: drop-shadow(5px 5px 5px rgba(242, 95, 58, 0.4));
+}
+
+.boton-primario:hover {
+    background-color: $color-hover-botones;
+    cursor: pointer;
+}
+
+/*Estilos Header y sus @media*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2vh;
+    padding: 2vh 5vw 2vh 5vw;
+}
+
+#hamburguesa:hover {
+    cursor: pointer;
+}
+
+@media (min-width: 820px) {
+    header {
+        padding: 0;
+        justify-content: space-around;
+
+        ul {
+            display: flex;
+
+            li {
+                padding-left: 1vw;
+                padding-right: 1vw;
+                list-style: none;
+            }
+            li:hover{
+                cursor: pointer;
+                color:$color-gris-oscuro;
+            }
+        }
+
+        button {
+            display: inline-block;
+        }
+
+        #hamburguesa {
+            display: none;
+        }
+
+    }
+}
+
+/*TERMINA EL HEADER y su @media*/
+
+/*Comienza el MAIN y su @media*/
+main {
+    background-image: url("../img/bg-tablet-pattern.svg");
+    background-repeat: no-repeat;
+    background-position-y: 40vh;
+    background-position-x: 50vw;
+    background-size: 350px 400px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 100%;
+}
+
+.ilustracion-y-titulo {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4vh;
+    text-align: center;
+
+    article {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 0;
+        }
+
+        p {
+            color: $color-gris-oscuro;
+            padding-bottom: 2vh;
+            width: 85%;
+        }
+    }
+}
+
+.ventajas-numeradas {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4vh;
+    text-align: center;
+
+    .titulo-tarjetas {
+        display: flex;
+        flex-direction: column;
+        margin: auto auto 2vh auto;
+
+        h2 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        p {
+            color: $color-gris-oscuro;
+        }
+    }
+}
+
+.tarjetas {
+    width: 90%;
+    margin: auto auto 4vh auto;
+
+    .cabecera-naranja {
+        display: flex;
+        width: 115%;
+        background-color: $color-naranja-claro;
+        border-radius: 24px;
+        align-items: center;
+
+        h3 {
+            font-size: 16px;
+            margin: 0;
+            padding: 0 0 0 1vw;
+        }
+
+        button {
+            padding: 10px 25px 10px 25px;
+            filter: none;
+        }
+
+        button:hover {
+            background-color: $color-primario-rojo-brillante;
+            cursor: auto;
+        }
+    }
+
+    p {
+        color: $color-gris-oscuro;
+        text-align: start;
+        margin: auto;
+        padding-top: 2vh;
+        width: 100%;
+    }
+}
+
+.comentarios {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin-top: 4vh;
+    margin-bottom: 4vh;
+    text-align: center;
+    width: 100%;
+
+    .comentario {
+        background-color: $color-gris-claro;
+        margin: 6vh auto 6vh auto;
+        padding-bottom: 4vh;
+
+        img {
+            position: relative;
+            top: -35px;
+            width: 70px;
+            height: 70px;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 0;
+            padding: 0;
+        }
+
+        p {
+            color: $color-gris-oscuro;
+        }
+
+    }
+
+}
+
+@media (min-width: 820px) {
+    main {
+        background-size: 550px 550px;
+        background-position-y: 47vh;
+        background-position-x: 56vw;
+    }
+
+    .titulo-tarjetas {
+        width: 90%;
+    }
+
+    .comentarios {
+
+        article {
+            width: 95%;
+            display: flex;
+        }
+
+        #comentario-anisha {
+            display: block;
+
+        }
+        p {
+            width: 90%;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+
+    main {
+
+        background-position-y: 91vh;
+        background-position-x: -16vw;
+
+    }
+
+    .ilustracion-y-titulo {
+        flex-direction: row-reverse;
+        align-items: center;
+
+        #imagen-ilustracion {
+            margin-right: 5vw;
+        }
+
+        article {
+            margin-left: 10vw;
+            align-items: start;
+
+            h1 {
+                width: 80%;
+                text-align: start;
+            }
+
+            p {
+                color: $color-gris-oscuro;
+                width: 60%;
+                text-align: start;
+            }
+        }
+    }
+
+    .ventajas-numeradas {
+        flex-direction: row;
+
+        .titulo-tarjetas {
+            margin: 0 0 0 10vw;
+            align-items: start;
+            justify-content: start;
+
+            h2 {
+                margin-bottom: 2vh;
+                width: 50%;
+                text-align: start;
+            }
+
+            p {
+                color: $color-gris-oscuro;
+                width: 60%;
+                text-align: start;
+            }
+        }
+
+    }
+
+    .tarjetas {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        align-items: center;
+        text-align: start;
+
+        .cabecera-naranja {
+            display: contents;
+
+            button {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            h3 {
+                padding: 0 0 0 1vw;
+                grid-column: 2;
+                grid-row: 1;
+                margin: 0;
+            }
+        }
+
+        p {
+            color: $color-gris-oscuro;
+            padding: 0 0 0 1vw;
+            grid-column: 2;
+            grid-row: 2;
+            margin: 0;
+            width: 70%;
+        }
+    }
+
+    .comentarios {
+        .comentario {
+            padding: 0 2vw 0 2vw;
+            display: block;
+        }
+    }
+}
+
+/*Termina Main con su @media*/
+
+/*Comienza el Footer con su @media*/
+
+#boton-primario-invertido {
+    background-color: white;
+    color: $color-primario-rojo-brillante;
+}
+#boton-primario-invertido:hover{
+    color: $color-hover-botones;
+}
+
+.get-started {
+    background-image: url("../img/bg-simplify-section-mobile.svg");
+    background-repeat: no-repeat;
+    background-position-y: center;
+    background-color: $color-primario-rojo-brillante;
+    text-align: center;
+    padding: 14vh 0 14vh 0;
+
+    h1 {
+        color: white;
+        margin: auto auto 3vh auto;
+        width: 65%;
+    }
+}
+
+.logos-contacto {
+    display: flex;
+    flex-direction: column;
+    padding: 6vh 0 0 0;
+    background-color: $color-fondo-azul-oscuro;
+
+    form {
+        margin: auto;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+
+        input {
+            border: none;
+            border-radius: 24px;
+            font-family: 'Be Vietnam Pro';
+            font-size: 16px;
+            padding: 15px 20px 15px 20px;
+        }
+
+        .mensaje-error {
+            display: block;
+            visibility: hidden;
+            color: #d93025;
+            font-size: 12px;
+            margin-top: 1vh;
+            padding-left: 2vw;
+        }
+
+        input:invalid:not(:placeholder-shown)+ .mensaje-error {
+            visibility: visible;
+        }
+    }
+
+    .links {
+        display: flex;
+        justify-content: space-around;
+        padding-top: 3vh;
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            color: white;
+
+            li {
+                padding: 1vh 0 1vh 0;
+                font-weight: 400;
+            }
+
+            li:hover {
+                cursor: pointer;
+                color: $color-primario-rojo-brillante;
+            }
+        }
+    }
+
+    .iconos-y-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .iconos-redes {
+            width: 90%;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 6vh;
+            margin-bottom: 8vh;
+
+            a {
+                font-size: 32px;
+                color: white;
+            }
+
+            a:hover {
+                color:$color-primario-rojo-brillante;
+                cursor: pointer;
+            }
+        }
+    }
+
+}
+
+footer {
+    p {
+        background-color: $color-fondo-azul-oscuro;
+        color: $color-gris-oscuro;
+        margin: 0;
+        padding-top: 7vh;
+        padding-bottom: 3vh;
+        text-align: center;
+    }
+}
+
+@media (min-width: 820px) {
+    .formulario-y-copyrights {
+        width: 90%;
+        margin: auto;
+
+        form {
+            input {
+                margin-right: 3vw;
+            }
+
+        }
+    }
+
+    .links {
+        width: 90%;
+        margin: auto;
+    }
+
+}
+
+
+@media (min-width: 1280px) {
+
+
+    .get-started {
+        background-image: url("../img/bg-simplify-section-desktop.svg");
+        background-repeat: no-repeat;
+        background-position-y: center;
+        background-position-x: center;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        h1 {
+
+            margin: 0;
+            text-align: start;
+            width: 25%;
+        }
+    }
+
+    .logos-contacto {
+        padding-top: 3vh;
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-around;
+
+        .formulario-y-copyrights {
+            display: flex;
+            flex-direction: column;
+            flex: 1.2;
+            padding-right: 1vw;
+            justify-content: space-between;
+
+            form {
+                input {
+                    margin-right: 1vw;
+                    height: fit-content;
+                    padding: 15px 20px 15px 20px;
+                    margin-right: 0;
+                }
+
+                button {
+                    height: fit-content;
+                }
+            }
+
+            p {
+                display: block;
+            }
+        }
+
+        .links {
+            margin: 0;
+            flex: 2;
+        }
+
+        .iconos-y-logo {
+            display: flex;
+            flex-direction: column-reverse;
+            flex: 1;
+            width: auto;
+            justify-content: space-around;
+            padding-left: 3vw;
+            margin-top: 5vh;
+        }
+    }
+
+    footer {
+        p {
+            display: none;
+        }
+    }
+
+
+}
+
+
+/*Termina el Footer con su @media*/
